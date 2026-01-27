@@ -1,5 +1,6 @@
 package com.abhaygupta.nextlearn.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -7,8 +8,7 @@ import lombok.Data;
 @Data
 public class SubTopic {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
     private String title;
 
@@ -17,5 +17,6 @@ public class SubTopic {
 
     @ManyToOne
     @JoinColumn(name = "topic_id")
+    @JsonIgnore
     private Topic topic;
 }
