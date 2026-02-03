@@ -1,13 +1,12 @@
 package com.abhaygupta.nextlearn.controller;
 
+import com.abhaygupta.nextlearn.dto.course.EnrolledCourseDto;
 import com.abhaygupta.nextlearn.service.impl.LearningService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
@@ -27,5 +26,16 @@ public class UserController {
         }catch (Exception e){
             return ResponseEntity.ok(e.getMessage());
         }
+    }
+
+    @PostMapping("/progress/{subtopicId}")
+    public ResponseEntity<String> markComplete(@PathVariable String subtopicId, Principal principal) {
+        learningService.markSubtopicAsCompleted(principal.getName(), subtopicId);
+        return ResponseEntity.ok("Progress saved");
+    }
+
+    @GetMapping("/dashboard")
+    public ResponseEntity<List<EnrolledCourseDto>> getDashboard(Principal principal) {
+        return ResponseEntity.ok(learningService.getUserDashboard(principal.getName()));
     }
 }
